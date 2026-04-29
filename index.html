@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="home">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AssignLine — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="login-screen">
+  <div class="login-left">
+    <div class="login-brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 36 36" fill="none">
+          <rect x="2" y="2" width="14" height="14" rx="3" fill="currentColor"/>
+          <rect x="20" y="2" width="14" height="14" rx="3" fill="currentColor" opacity="0.4"/>
+          <rect x="2" y="20" width="14" height="14" rx="3" fill="currentColor" opacity="0.4"/>
+          <rect x="20" y="20" width="14" height="14" rx="3" fill="currentColor" opacity="0.75"/>
+        </svg>
+      </div>
+      <span>AssignLine</span>
+    </div>
+    <div class="login-hero">
+      <div class="hero-tag">Academic Management System</div>
+      <h1 class="hero-title">Track. Submit.<br/><em>Achieve.</em></h1>
+      <p class="hero-sub">A unified platform where students manage deadlines and faculty deliver feedback — all in one place.</p>
+    </div>
+    <div class="login-features">
+      <div class="feat-item">
+        <div class="feat-icon">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M10 2L3 7v11h5v-5h4v5h5V7L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <span>Role-based dashboards for students, faculty & admin</span>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M2 10a8 8 0 1016 0A8 8 0 002 10zm8-3v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <span>Real-time deadline tracking</span>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M3 6h14M3 10h10M3 14h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <span>Structured faculty feedback on every assignment</span>
+      </div>
+    </div>
+    <div class="login-grid-deco" aria-hidden="true"></div>
+  </div>
+
+  <div class="login-right">
+    <div class="login-box">
+      <div class="login-box-header">
+        <h2>Get started</h2>
+        <p>Open the login page to continue</p>
+      </div>
+
+      <a class="btn-login" href="login.html" style="text-decoration:none">
+        <span class="btn-text">Go to Login</span>
+        <svg viewBox="0 0 18 18" fill="none" width="15" height="15"><path d="M4 9h10M10 5l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+
+      <div class="login-footer-note">
+        <button class="theme-toggle-login" id="themeToggleLogin">
+          <svg viewBox="0 0 20 20" fill="none" width="14" height="14"><path d="M17 10.5A7 7 0 1110.5 3a5.5 5.5 0 006.5 7.5z" stroke="currentColor" stroke-width="1.5"/></svg>
+          Toggle theme
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- Assignment Modal -->
+<div class="overlay" id="assignModal">
+  <div class="modal" id="assignModalBox">
+    <div class="modal-hd">
+      <h2 id="assignModalTitle">New Assignment</h2>
+      <button class="mclose" data-close="assignModal">
+        <svg viewBox="0 0 16 16" fill="none" width="13"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-bd">
+      <div class="mrow">
+        <div class="mfield full">
+          <label>Assignment Title</label>
+          <input type="text" id="aTitle" placeholder="e.g. Binary Trees Implementation" />
+        </div>
+      </div>
+      <div class="mrow">
+        <div class="mfield">
+          <label>Subject</label>
+          <select id="aSubject"></select>
+        </div>
+        <div class="mfield">
+          <label>Priority</label>
+          <div class="prio-row" id="prioRow">
+            <button class="prio-opt" data-p="low">Low</button>
+            <button class="prio-opt sel" data-p="medium">Medium</button>
+            <button class="prio-opt" data-p="high">High</button>
+          </div>
+        </div>
+      </div>
+      <div class="mrow">
+        <div class="mfield">
+          <label>Due Date</label>
+          <input type="date" id="aDue" />
+        </div>
+        <div class="mfield">
+          <label>Status</label>
+          <select id="aStatus">
+            <option value="pending">Pending</option>
+            <option value="in-progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+      </div>
+      <div class="mrow">
+        <div class="mfield full">
+          <label>Notes <span class="opt-lbl">(optional)</span></label>
+          <textarea id="aDesc" rows="3" placeholder="Add notes or references…"></textarea>
+        </div>
+      </div>
+      <div class="mrow">
+        <div class="mfield full">
+          <label>Progress — <span id="progLbl">0%</span></label>
+          <input type="range" id="aProgress" min="0" max="100" value="0" class="range-slider" />
+        </div>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn-ghost" data-close="assignModal">Cancel</button>
+      <button class="btn-prim" id="saveAssign">Save</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- Add Subject Modal -->
+<div class="overlay" id="subjectModal">
+  <div class="modal modal-sm" id="subjectModalBox">
+    <div class="modal-hd">
+      <h2>Add Subject</h2>
+      <button class="mclose" data-close="subjectModal">
+        <svg viewBox="0 0 16 16" fill="none" width="13"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-bd">
+      <div class="mfield full">
+        <label>Subject Name</label>
+        <input type="text" id="sName" placeholder="e.g. Operating Systems" />
+      </div>
+      <div class="mfield full" style="margin-top:14px">
+        <label>Color</label>
+        <div class="color-row" id="colorRow">
+          <button class="cswatch sel" data-c="#7C6EFA" style="background:#7C6EFA"></button>
+          <button class="cswatch" data-c="#FF6B9D" style="background:#FF6B9D"></button>
+          <button class="cswatch" data-c="#3ECFAB" style="background:#3ECFAB"></button>
+          <button class="cswatch" data-c="#F5A623" style="background:#F5A623"></button>
+          <button class="cswatch" data-c="#56CCF2" style="background:#56CCF2"></button>
+          <button class="cswatch" data-c="#E67E22" style="background:#E67E22"></button>
+          <button class="cswatch" data-c="#C472F7" style="background:#C472F7"></button>
+          <button class="cswatch" data-c="#27AE60" style="background:#27AE60"></button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn-ghost" data-close="subjectModal">Cancel</button>
+      <button class="btn-prim" id="saveSubject">Add</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- Faculty Feedback Modal -->
+<div class="overlay" id="feedbackModal">
+  <div class="modal" id="feedbackModalBox">
+    <div class="modal-hd">
+      <h2>Give Feedback</h2>
+      <button class="mclose" data-close="feedbackModal">
+        <svg viewBox="0 0 16 16" fill="none" width="13"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-bd">
+      <div class="feedback-assign-preview" id="fbAssignPreview"></div>
+      <div class="mrow">
+        <div class="mfield full">
+          <label>Grade <span class="opt-lbl">(optional)</span></label>
+          <input type="text" id="fbGrade" placeholder="e.g. A, 87/100" />
+        </div>
+      </div>
+      <div class="mrow">
+        <div class="mfield full">
+          <label>Comments</label>
+          <textarea id="fbComment" rows="5" placeholder="Write feedback for the student…"></textarea>
+        </div>
+      </div>
+      <div class="mrow">
+        <div class="mfield full">
+          <label>Status</label>
+          <select id="fbStatus">
+            <option value="">— No change —</option>
+            <option value="reviewed">Reviewed</option>
+            <option value="needs-revision">Needs Revision</option>
+            <option value="approved">Approved</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn-ghost" data-close="feedbackModal">Cancel</button>
+      <button class="btn-prim" id="saveFeedback">Submit Feedback</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- Assignment Detail Modal -->
+<div class="overlay" id="detailModal">
+  <div class="modal modal-detail">
+    <div class="modal-hd">
+      <div>
+        <div id="detSubTag" class="sub-tag-sm"></div>
+        <h2 id="detTitle"></h2>
+      </div>
+      <button class="mclose" data-close="detailModal">
+        <svg viewBox="0 0 16 16" fill="none" width="13"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-bd">
+      <div class="det-meta-row" id="detMetaRow"></div>
+      <div class="det-prog-section">
+        <div class="det-prog-label"><span>Progress</span><span id="detProgPct"></span></div>
+        <div class="det-prog-track"><div class="det-prog-fill" id="detProgFill"></div></div>
+      </div>
+      <div class="det-desc" id="detDesc"></div>
+      <div class="feedback-section" id="feedbackSection" style="display:none">
+        <div class="fb-section-title">
+          <svg viewBox="0 0 18 18" fill="none" width="14"><path d="M3 3h12a1 1 0 011 1v8a1 1 0 01-1 1H5l-3 3V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Faculty Feedback
+        </div>
+        <div class="fb-card" id="fbCard"></div>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn-danger-ghost" id="detDelete">Delete</button>
+      <button class="btn-prim" id="detEdit">Edit</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- Toast -->
+<div id="toastWrap" class="toast-wrap"></div>
+ 
+<script src="script.js"></script>
+</body>
+</html>
